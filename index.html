@@ -1,23 +1,90 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>For Varshii ❤️</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for Varshii ❤️</title>
     <style>
-        body { background-color: #fff0f5; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: 'Arial', sans-serif; overflow: hidden; }
-        h1 { color: #d02090; text-align: center; }
-        .buttons { position: relative; width: 300px; height: 100px; }
-        button { padding: 15px 30px; font-size: 18px; border: none; border-radius: 10px; cursor: pointer; position: absolute; }
-        #yesBtn { background-color: #32cd32; color: white; left: 0; }
-        #noBtn { background-color: #ff4500; color: white; right: 0; transition: 0.1s; }
-        .heart { position: absolute; color: red; font-size: 20px; animation: fall 3s linear; }
-        @keyframes fall { to { transform: translateY(100vh); } }
+        body {
+            background-color: #fff0f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d02090;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.9);
+        }
+
+        #yesBtn {
+            background-color: #32cd32;
+            color: white;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-110%);
+        }
+
+        #noBtn {
+            background-color: #ff4500;
+            color: white;
+            position: fixed; /* Fixed makes it move relative to the whole screen */
+            left: 50%;
+            transform: translateX(10%);
+            transition: all 0.2s ease;
+            z-index: 999;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff1493;
+            font-size: 25px;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 <body>
 
     <h1 id="question">Varshii, will you be my Valentine? 🍠</h1>
     
-    <div class="buttons">
+    <div class="container">
         <button id="yesBtn" onclick="celebrate()">Yes</button>
         <button id="noBtn" onmouseover="moveButton()" onclick="denied()">No</button>
     </div>
@@ -25,31 +92,56 @@
     <script>
         function moveButton() {
             const btn = document.getElementById('noBtn');
-            const x = Math.random() * (window.innerWidth - 100);
-            const y = Math.random() * (window.innerHeight - 50);
-            btn.style.left = x + 'px';
-            btn.style.top = y + 'px';
+            
+            // Calculate random positions within the visible window
+            // We subtract 150 to keep the button from going off-screen
+            const maxX = window.innerWidth - 150;
+            const maxY = window.innerHeight - 100;
+
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+
+            // Apply the new position
+            btn.style.left = newX + 'px';
+            btn.style.top = newY + 'px';
+            btn.style.transform = 'none'; // Remove the initial centering
         }
 
         function denied() {
-            alert("You don't have any other option, shut up, click yes again! 😂");
+            alert("Nice try! But you don't have any other option... shut up and click yes! 😂");
         }
 
         function celebrate() {
+            // Update the UI for the "Yes" click
             document.body.innerHTML = `
-                <h1 style="color: #ff69b4;">Happy Valentine my sweet potato! ❤️</h1>
-                <div style="font-size: 100px;">🍠❤️✨</div>
+                <div style="padding: 20px;">
+                    <h1 style="color: #ff69b4; font-size: 3rem;">Happy Valentine my sweet potato! ❤️</h1>
+                    <div style="font-size: 120px; margin-top: 20px;">🍠✨💖</div>
+                    <p style="color: #d02090; font-size: 1.5rem; font-style: italic;">You're stuck with me now!</p>
+                </div>
             `;
-            setInterval(createHeart, 300);
+            
+            // Start the heart rain
+            setInterval(createHeart, 200);
         }
 
         function createHeart() {
             const heart = document.createElement('div');
             heart.classList.add('heart');
-            heart.innerHTML = '❤️';
+            // Randomly pick between a heart and a potato emoji
+            const items = ['❤️', '💖', '💝', '🍠'];
+            heart.innerHTML = items[Math.floor(Math.random() * items.length)];
+            
             heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.top = '-50px';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            
             document.body.appendChild(heart);
+
+            // Clean up hearts after animation
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
         }
     </script>
 </body>
